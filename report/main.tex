@@ -1,0 +1,1674 @@
+% =====================================================================
+% INDIVIDUAL LABORATORY PROJECT REPORT
+% IT-593: MACHINE LEARNING PRACTICAL LABORATORY
+% Department of Information Technology
+% Dr. B. C. Roy Engineering College, Durgapur
+% Academic Year: 2026-27
+% =====================================================================
+
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------------------------------------------------------------------
+% 1. PACKAGES
+% ---------------------------------------------------------------------
+
+\usepackage[a4paper,
+            top=2.5cm,
+            bottom=2.5cm,
+            left=2.0cm,
+            right=1.5cm]{geometry}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+
+\usepackage{graphicx}
+\graphicspath{{report_plots/}}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,shapes.geometric,shadows}
+
+\usepackage[most]{tcolorbox}
+\usepackage{environ}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{multirow}
+
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage[open,openlevel=1]{bookmark}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+% ---------------------------------------------------------------------
+% 2. COLOUR THEME
+% ---------------------------------------------------------------------
+
+\definecolor{headerblue}{RGB}{31,78,121}
+\definecolor{royalblue}{RGB}{38,91,150}
+\definecolor{lightblue}{RGB}{232,241,250}
+\definecolor{tableheader}{RGB}{217,225,242}
+\definecolor{palegreen}{RGB}{232,246,237}
+\definecolor{darkgreen}{RGB}{35,110,75}
+\definecolor{golden}{RGB}{220,155,35}
+\definecolor{lightgold}{RGB}{255,247,224}
+\definecolor{softred}{RGB}{252,235,235}
+\definecolor{darkred}{RGB}{160,45,45}
+\definecolor{lightgray}{RGB}{245,246,248}
+\definecolor{mediumgray}{RGB}{105,110,120}
+\definecolor{codebg}{RGB}{247,248,250}
+\definecolor{codegreen}{RGB}{35,120,70}
+\definecolor{codepurple}{RGB}{120,55,140}
+
+% ---------------------------------------------------------------------
+% 3. STUDENT AND PROJECT CONFIGURATION
+% ---------------------------------------------------------------------
+
+\newif\ifshowguides
+\showguidesfalse
+
+\newcommand{\CollegeName}
+{Dr. B. C. Roy Engineering College, Durgapur}
+
+\newcommand{\DepartmentName}
+{Department of Information Technology}
+
+\newcommand{\CourseCode}{IT-593}
+\newcommand{\CourseName}{Machine Learning}
+\newcommand{\Semester}{5th Semester}
+\newcommand{\AcademicYear}{2026--27}
+
+\newcommand{\ProjectMode}
+{Individual Laboratory Project}
+
+\newcommand{\StudentName}
+{Adarsh Kumar}
+
+\newcommand{\UniversityRoll}
+{120002244004}
+
+\newcommand{\RegistrationNo}
+{241200110548}
+
+\newcommand{\Section}
+{A}
+
+\newcommand{\ProjectNumber}
+{04}
+
+\newcommand{\ProjectTitle}
+{Banking Loan Approval Classification Using Machine Learning}
+
+\newcommand{\DatasetName}
+{Synthetic Loan Application Dataset (614 Generated Records)}
+
+\newcommand{\AlgorithmUsed}
+{Logistic Regression (compared with Random Forest and XGBoost)}
+
+\newcommand{\SubmissionDate}
+{21 December 2026}
+
+\newcommand{\Instructor}
+{Dinesh K. Pradhan, PhD}
+
+\newcommand{\InstructorDesignation}
+{Associate Professor \& Head}
+
+% ---------------------------------------------------------------------
+% 4. DOCUMENT FORMATTING
+% ---------------------------------------------------------------------
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\renewcommand{\arraystretch}{1.32}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\arrayrulecolor{headerblue!45}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\setlist[itemize]{leftmargin=1.1cm,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.1cm,itemsep=3pt,topsep=4pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=headerblue,
+    citecolor=darkgreen,
+    urlcolor=royalblue,
+    breaklinks=true,
+    pdftitle={IT-593 Individual Machine Learning Project Report},
+    pdfauthor={\StudentName},
+    pdfsubject={IT-593 Machine Learning Practical Laboratory}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{25pt}
+\fancyhead[L]{\small\textcolor{headerblue}{\textbf{\CourseCode:} \CourseName}}
+\fancyhead[R]{\small\textcolor{mediumgray}{\nouppercase{\leftmark}}}
+\fancyfoot[L]{\small\textcolor{mediumgray}{Department of IT, BCREC}}
+\fancyfoot[R]{\small\textcolor{headerblue}{\textbf{Page \thepage}}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{headerblue!40}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{mediumgray!40}\leaders\hrule height \footrulewidth\hfill}}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[L]{\small\textcolor{mediumgray}{Department of IT, BCREC}}
+    \fancyfoot[R]{\small\textcolor{headerblue}{\textbf{Page \thepage}}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+    \renewcommand{\footrule}{\hbox to\headwidth{\color{mediumgray!40}\leaders\hrule height \footrulewidth\hfill}}
+}
+
+\titleformat{\chapter}[display]
+{\normalfont\bfseries\color{headerblue}}
+{\filleft\fontsize{13}{15}\selectfont\textcolor{golden}{\MakeUppercase{Chapter \thechapter}}}
+{0.6ex}
+{\raggedright{\color{headerblue!60}\titlerule[1.2pt]}\vspace{1.2ex}\LARGE}
+[\vspace{1ex}{\color{golden!80}\titlerule[0.6pt]}]
+
+\titlespacing*{\chapter}{0pt}{-14pt}{20pt}
+
+\titleformat{\section}
+{\Large\bfseries\color{royalblue}}
+{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+{\large\bfseries\color{darkgreen}}
+{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\captionsetup{
+    font=small,
+    labelfont={bf,color=headerblue},
+    textfont={color=black!85},
+    justification=centering,
+    skip=7pt
+}
+
+\newcommand{\DrawCoverBorder}{%
+\begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=2.2pt,color=headerblue]
+        ([xshift=0.7cm,yshift=-0.7cm]current page.north west)
+        rectangle
+        ([xshift=-0.7cm,yshift=0.7cm]current page.south east);
+    \draw[line width=0.8pt,color=golden]
+        ([xshift=0.88cm,yshift=-0.88cm]current page.north west)
+        rectangle
+        ([xshift=-0.88cm,yshift=0.88cm]current page.south east);
+    \fill[headerblue] ([xshift=0.7cm,yshift=-0.7cm]current page.north west) rectangle ++(0.35cm,-0.35cm);
+    \fill[headerblue] ([xshift=-0.7cm,yshift=-0.7cm]current page.north east) rectangle ++(-0.35cm,-0.35cm);
+    \fill[headerblue] ([xshift=0.7cm,yshift=0.7cm]current page.south west) rectangle ++(0.35cm,0.35cm);
+    \fill[headerblue] ([xshift=-0.7cm,yshift=0.7cm]current page.south east) rectangle ++(-0.35cm,0.35cm);
+\end{tikzpicture}%
+}
+
+\newcommand{\CollegeEmblem}[1][3.0cm]{%
+    \IfFileExists{college_logo.png}{%
+        \includegraphics[width=#1]{college_logo.png}%
+    }{%
+        \begin{tikzpicture}
+            \fill[lightblue!45] (0,0) circle (1.1cm);
+            \draw[headerblue,line width=1.8pt] (0,0) circle (1.1cm);
+            \draw[golden,line width=0.8pt] (0,0) circle (0.95cm);
+            \node[align=center,text=headerblue,font=\small\bfseries] at (0,0.14) {BCREC};
+            \node[align=center,text=mediumgray,font=\tiny\bfseries] at (0,-0.22) {DURGAPUR};
+        \end{tikzpicture}%
+    }%
+}
+
+% ---------------------------------------------------------------------
+% 5. INSTRUCTION BOXES (HIDDEN WHEN \showguidesfalse)
+% ---------------------------------------------------------------------
+
+\newtcolorbox{GuideBoxInner}{
+    enhanced,breakable,colback=lightblue!80,colframe=royalblue!40,
+    borderline west={3pt}{0pt}{royalblue},coltitle=white,colbacktitle=royalblue,
+    title=\textbf{GUIDANCE FOR STUDENTS},fonttitle=\bfseries\small,
+    arc=1.5mm,boxrule=0.5pt,left=4mm,right=3.5mm,top=2.5mm,bottom=2.5mm
+}
+\newtcolorbox{ExampleBoxInner}{
+    enhanced,breakable,colback=palegreen!85,colframe=darkgreen!40,
+    borderline west={3pt}{0pt}{darkgreen},coltitle=white,colbacktitle=darkgreen,
+    title=\textbf{ILLUSTRATIVE EXAMPLE},fonttitle=\bfseries\small,
+    arc=1.5mm,boxrule=0.5pt,left=4mm,right=3.5mm,top=2.5mm,bottom=2.5mm
+}
+\NewEnviron{GuideBox}{\ifshowguides\begin{GuideBoxInner}\BODY\end{GuideBoxInner}\fi}
+\NewEnviron{ExampleBox}{\ifshowguides\begin{ExampleBoxInner}\BODY\end{ExampleBoxInner}\fi}
+
+\newtcolorbox{ImportantBox}{
+    enhanced,breakable,colback=lightgold,colframe=golden!55,
+    borderline west={3pt}{0pt}{golden},coltitle=headerblue,colbacktitle=golden!35,
+    title=\textbf{IMPORTANT},fonttitle=\bfseries\small,
+    arc=1.5mm,boxrule=0.6pt,left=4mm,right=3.5mm,top=2.5mm,bottom=2.5mm
+}
+
+% ---------------------------------------------------------------------
+% 6. PYTHON CODE FORMATTING
+% ---------------------------------------------------------------------
+
+\renewcommand{\lstlistlistingname}{List of Code Listings}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{royalblue}\bfseries,
+    morekeywords={as,with,None,True,False,self,yield,async,await},
+    commentstyle=\color{codegreen}\itshape,
+    stringstyle=\color{codepurple},
+    numberstyle=\tiny\color{mediumgray},
+    numbers=left,
+    numbersep=8pt,
+    frame=single,
+    framerule=0.5pt,
+    rulecolor=\color{headerblue!30},
+    xleftmargin=1.6em,
+    framexleftmargin=1.2em,
+    aboveskip=8pt,
+    belowskip=8pt,
+    breaklines=true,
+    breakatwhitespace=true,
+    columns=flexible,
+    keepspaces=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b,
+    literate={–}{{-}}1 {—}{{--}}1 {‘}{{'}}1 {’}{{'}}1 {“}{{"}}1 {”}{{"}}1
+}
+
+\lstset{style=pythonstyle}
+
+% ---------------------------------------------------------------------
+% 7. DOCUMENT START
+% ---------------------------------------------------------------------
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% =====================================================================
+% COVER PAGE
+% =====================================================================
+
+\begin{titlepage}
+\thispagestyle{empty}
+\DrawCoverBorder
+
+\begin{center}
+\vspace*{-0.2cm}
+
+\begin{tcolorbox}[
+    width=0.92\textwidth,colback=headerblue,colframe=headerblue,
+    arc=2mm,top=3.2mm,bottom=3.2mm,halign=center
+]
+    {\Large\bfseries\textcolor{white}{DR. B. C. ROY ENGINEERING COLLEGE}}\\[0.15cm]
+    {\small\textcolor{lightgold}{AUTONOMOUS INSTITUTION \quad|\quad AFFILIATED TO MAKAUT, WEST BENGAL}}
+\end{tcolorbox}
+
+\vspace{0.2cm}
+{\large\bfseries\textcolor{royalblue}{\MakeUppercase{\DepartmentName}}}
+\vfill
+\CollegeEmblem[4.2cm]
+\vfill
+
+{\normalsize\bfseries\textcolor{golden}{\MakeUppercase{Individual Laboratory Project Report}}}\\[0.15cm]
+{\Huge\bfseries\textcolor{headerblue}{\CourseName}}\\[0.1cm]
+{\large\textcolor{mediumgray}{Practical Laboratory \quad(\CourseCode)}}
+
+\vfill
+
+\begin{tcolorbox}[
+    width=0.90\textwidth,colback=lightblue,colframe=headerblue,
+    arc=3mm,boxrule=1.1pt,top=3.5mm,bottom=3.5mm,halign=center
+]
+    {\small\bfseries\textcolor{royalblue}{PROJECT TITLE}}
+    \vspace{0.2cm}
+    {\Large\bfseries\textcolor{headerblue}{\ProjectTitle}}
+\end{tcolorbox}
+
+\vfill
+
+\begin{tcolorbox}[
+    width=0.82\textwidth,colback=lightgray,colframe=headerblue!30,
+    arc=2mm,boxrule=0.6pt,top=2.2mm,bottom=2.2mm
+]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\bfseries\color{headerblue}}m{4.2cm} m{6.2cm}}
+    Course Code:    & \CourseCode \\
+    Semester:       & \Semester \\
+    Project Type:   & \ProjectMode \\
+    Project Number: & \ProjectNumber \\
+    Academic Year:  & \AcademicYear
+\end{tabular}
+\end{tcolorbox}
+
+\vfill
+
+\begin{tabularx}{0.92\textwidth}{C C}
+    {\normalsize\bfseries\textcolor{royalblue}{Submitted By}} &
+    {\normalsize\bfseries\textcolor{royalblue}{Under the Guidance of}} \\[0.2cm]
+    {\large\bfseries\textcolor{headerblue}{\StudentName}} &
+    {\large\bfseries\textcolor{headerblue}{\Instructor}} \\[0.1cm]
+    {\small Roll No.: \UniversityRoll} &
+    {\small \InstructorDesignation} \\
+    {\small Reg. No.: \RegistrationNo} &
+    {\small \DepartmentName} \\
+    {\small Section: \Section} &
+    {\small BCREC, Durgapur}
+\end{tabularx}
+
+\vfill
+\textcolor{golden}{\rule{0.55\textwidth}{0.7pt}}
+\vspace{0.15cm}
+
+{\normalsize\bfseries\textcolor{headerblue}{\DepartmentName}}\\
+{\normalsize\CollegeName}\\
+{\small\textcolor{mediumgray}{Academic Year \AcademicYear}}
+
+\end{center}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+% =====================================================================
+% FRONT MATTER
+% =====================================================================
+
+\pagenumbering{roman}
+\fancyhead[R]{\small\textcolor{mediumgray}{Individual Project Report}}
+
+% ---------------------------------------------------------------------
+% CERTIFICATE
+% ---------------------------------------------------------------------
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Certificate}
+\thispagestyle{plain}
+
+\begin{tcolorbox}[
+    enhanced,colback=white,colframe=headerblue,boxrule=1.2pt,arc=2mm,
+    left=8mm,right=8mm,top=8mm,bottom=8mm,borderline={0.5pt}{2.5pt}{golden}
+]
+
+\begin{center}
+    {\large\bfseries\textcolor{headerblue}{\MakeUppercase{\CollegeName}}}\\[0.1cm]
+    {\normalsize\bfseries\textcolor{royalblue}{\DepartmentName}}\\[0.3cm]
+    \textcolor{golden}{\rule{0.45\textwidth}{0.8pt}}\\[0.4cm]
+    {\LARGE\bfseries\textcolor{headerblue}{CERTIFICATE}}
+\end{center}
+
+\vspace{0.6cm}
+
+This is to certify that the individual laboratory project report entitled
+
+\begin{center}
+\textbf{\large ``\ProjectTitle''}
+\end{center}
+
+submitted by \textbf{\StudentName}, University Roll No.
+\textbf{\UniversityRoll}, Registration No.
+\textbf{\RegistrationNo}, a student of
+\textbf{\Semester}, Department of Information Technology,
+Dr. B. C. Roy Engineering College, Durgapur, is a bona fide record of
+the individual laboratory project work carried out as part of
+the course \textbf{\CourseCode: \CourseName} during the
+Academic Year \textbf{\AcademicYear}.
+
+The work has been completed under the prescribed laboratory
+guidance and supervision.
+
+\vspace{2.2cm}
+
+\begin{tabularx}{\textwidth}{C C}
+\rule{5.2cm}{0.4pt} & \rule{5.2cm}{0.4pt}\\[0.1cm]
+\textbf{Signature of the Student} & \textbf{Signature of the Instructor}\\
+\StudentName & \Instructor\\
+{\small Roll No.: \UniversityRoll} & {\small \InstructorDesignation}
+\end{tabularx}
+
+\vspace{1.4cm}
+
+\begin{tabularx}{\textwidth}{X >{\raggedleft\arraybackslash}X}
+\textbf{Date:} \SubmissionDate & \textbf{Place:} Durgapur
+\end{tabularx}
+
+\end{tcolorbox}
+
+% ---------------------------------------------------------------------
+% STUDENT DECLARATION
+% ---------------------------------------------------------------------
+
+\clearpage
+\phantomsection
+\chapter*{STUDENT DECLARATION}
+\addcontentsline{toc}{chapter}{Student Declaration}
+\markboth{Student Declaration}{Student Declaration}
+
+I hereby declare that this individual laboratory project report
+entitled \textbf{``\ProjectTitle''} is based on the work carried
+out by me as part of the course
+\textbf{\CourseCode: \CourseName} during the Academic Year \textbf{\AcademicYear}.
+
+I further declare that:
+
+\begin{enumerate}
+    \item The project work has been carried out by me individually.
+    \item The analysis, implementation and interpretation presented
+    in this report are based on my own work.
+    \item All external sources, datasets, libraries and references
+    used in the project have been appropriately acknowledged.
+    \item The experimental results presented in this report are
+    obtained from actual program execution.
+    \item I have not knowingly copied another student's report
+    or presented another person's work as my own.
+    \item Any use of external code, AI tools or other assistance
+    has been disclosed wherever required by the course instructions.
+\end{enumerate}
+
+\vspace{1.2cm}
+
+\begin{tcolorbox}[
+    colback=lightgray,colframe=headerblue!35,arc=2mm,boxrule=0.6pt,
+    left=5mm,right=5mm,top=4mm,bottom=4mm
+]
+\begin{tabularx}{\textwidth}{>{\bfseries\color{headerblue}}m{4.5cm} L}
+Student Name:        & \StudentName \\
+University Roll No.: & \UniversityRoll \\
+Registration No.:    & \RegistrationNo \\
+Date:                & \SubmissionDate \\[0.8cm]
+Signature:           & \rule{5.5cm}{0.4pt}
+\end{tabularx}
+\end{tcolorbox}
+
+% ---------------------------------------------------------------------
+% ACKNOWLEDGEMENT
+% ---------------------------------------------------------------------
+
+\clearpage
+\phantomsection
+\chapter*{ACKNOWLEDGEMENT}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+\markboth{Acknowledgement}{Acknowledgement}
+
+I would like to express my sincere gratitude to
+\textbf{\Instructor}, \InstructorDesignation, \DepartmentName,
+\CollegeName, for the guidance, constructive suggestions, and
+encouragement provided throughout this laboratory project.
+
+I am thankful to the \DepartmentName{} and the institution for
+providing the necessary academic and laboratory facilities required
+to carry out the experiments.
+
+I also acknowledge the developers of the open-source Python scientific
+computing libraries (\texttt{scikit-learn}, \texttt{pandas}, \texttt{numpy},
+\texttt{xgboost}, \texttt{seaborn}, and \texttt{streamlit}) and the authors
+of the reference materials consulted during this work.
+
+\vspace{1.4cm}
+
+\begin{flushright}
+\textbf{\StudentName}\\
+{\small University Roll No.: \UniversityRoll}\\
+{\small \DepartmentName}
+\end{flushright}
+
+% ---------------------------------------------------------------------
+% ABSTRACT
+% ---------------------------------------------------------------------
+
+\clearpage
+\phantomsection
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{Abstract}
+
+\begin{tcolorbox}[
+    enhanced,breakable,colback=lightgray,colframe=headerblue!40,
+    arc=2mm,boxrule=0.7pt,left=5mm,right=5mm,top=4.5mm,bottom=4.5mm
+]
+Evaluating retail loan applications manually is time-consuming, prone to human inconsistency, and difficult to scale across large applicant pools. Automating creditworthiness screening helps financial institutions reduce default risk while delivering faster, more transparent lending decisions. This project presents an end-to-end supervised Machine Learning classification system to predict whether a banking loan application should be approved (\texttt{Y}) or rejected (\texttt{N}). Using 614 reproducibly generated synthetic applicant records (seed=42), exploratory analysis and deterministic feature engineering were performed. The synthetic target labels are generated by a programmed probability rule and do not represent real bank decisions. Median/mode imputation, scaling, and one-hot encoding are fitted within each training fold. Logistic Regression, Random Forest, and XGBoost are tuned using 5-fold stratified cross-validation, with mean cross-validation ROC-AUC used for model selection. Logistic Regression achieved the highest mean cross-validation ROC-AUC (0.7584) and was selected. On the 123-record hold-out test set it achieved 85.37\% accuracy, 89.80\% precision, 91.67\% recall, 90.72\% F1-score, and 0.6759 ROC-AUC. These are results on synthetic data and are not evidence of real-world lending performance. The selected pipeline was also integrated into an interactive Streamlit demonstration supporting sample-input and batch CSV predictions.
+
+\vspace{0.6cm}
+\textcolor{headerblue!40}{\rule{\textwidth}{0.5pt}}
+\vspace{0.2cm}
+
+\textbf{\textcolor{headerblue}{Keywords:}}
+Machine Learning, Loan Approval Classification, Synthetic Data, Logistic Regression, Model Evaluation, Feature Engineering, Scikit-Learn
+\end{tcolorbox}
+
+% ---------------------------------------------------------------------
+% LIST OF ABBREVIATIONS
+% ---------------------------------------------------------------------
+
+\clearpage
+\phantomsection
+\chapter*{LIST OF ABBREVIATIONS}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\markboth{List of Abbreviations}{List of Abbreviations}
+
+\begin{table}[H]
+\centering
+\rowcolors{2}{white}{lightgray!75}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{headerblue}}m{3.4cm} L}
+\toprule
+\rowcolor{tableheader}
+\textbf{Abbreviation} & \textbf{Full Form} \\
+\midrule
+CSV     & Comma-Separated Values \\
+CV      & Cross-Validation \\
+EDA     & Exploratory Data Analysis \\
+MP     & Monthly Principal Repayment (excluding interest) \\
+FN      & False Negative \\
+FP      & False Positive \\
+IQR     & Interquartile Range \\
+ML      & Machine Learning \\
+OHE     & One-Hot Encoding \\
+RF      & Random Forest \\
+ROC-AUC & Receiver Operating Characteristic -- Area Under Curve \\
+TN      & True Negative \\
+TP      & True Positive \\
+XGBoost & Extreme Gradient Boosting \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+% TABLE OF CONTENTS, FIGURES, TABLES, LISTINGS
+% ---------------------------------------------------------------------
+
+\clearpage
+\phantomsection
+\pdfbookmark[0]{Table of Contents}{toc}
+\tableofcontents
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Code Listings}
+\lstlistoflistings
+
+% =====================================================================
+% MAIN REPORT
+% =====================================================================
+
+\clearpage
+\pagenumbering{arabic}
+\fancyhead[R]{\small\textcolor{mediumgray}{\nouppercase{\leftmark}}}
+
+% =====================================================================
+% CHAPTER 1
+% =====================================================================
+
+\chapter{INTRODUCTION}
+\label{ch:introduction}
+
+\section{Background of the Project}
+
+Loan underwriting is one of the core operational functions of retail banking and financial institutions. Whenever an individual applies for a housing, personal, or consumer loan, the lending institution must evaluate the applicant's repayment capacity and creditworthiness before sanctioning funds. Traditionally, loan officers review application forms, income statements, employment records, and credit bureau reports manually against rigid rule-based checklists. While effective for small volumes, manual underwriting suffers from slow turnaround times, subjective decision variance across reviewers, and high operational overhead.
+
+Supervised Machine Learning (ML) offers a data-driven alternative by learning statistical patterns and non-linear feature interactions from historical loan records. By analysing relationships among credit history, combined household income, requested loan amount, repayment tenure, and property location, a classification model can estimate approval probability in milliseconds. In this project, an automated loan approval classification pipeline is built, evaluated, and deployed as an interactive web tool to assist credit risk decision-making.
+
+\section{Problem Statement}
+
+\textbf{Problem Statement:}
+Retail banks receive high volumes of loan applications with heterogeneous applicant profiles, missing demographic entries, and skewed income distributions. Manual verification delays loan disbursement for eligible borrowers while exposing banks to default losses when high-risk applications are misclassified. Using a synthetic tabular dataset of 614 loan-application-like records described by 12 input attributes, the laboratory problem is to design, train, and evaluate a supervised binary classification pipeline that accurately predicts \texttt{Loan\_Status} (\texttt{Y} = Approved, \texttt{N} = Rejected) while preventing data leakage and providing interpretable probability scores for real-time and batch screening.
+
+\section{Motivation}
+
+The selection of automated banking loan approval classification is motivated by both practical industry relevance and technical learning value:
+
+\begin{itemize}
+    \item \textbf{Practical Financial Impact:} Faster and consistent credit screening directly improves customer onboarding experience and reduces non-performing asset exposure for lending institutions.
+    \item \textbf{Rich Tabular Challenges:} Loan datasets combine categorical attributes (\texttt{Property\_Area}, \texttt{Education}, \texttt{Dependents}), binary credit flags (\texttt{Credit\_History}), right-skewed financial figures (\texttt{ApplicantIncome}), and missing values—making them ideal for practising end-to-end preprocessing pipelines.
+    \item \textbf{Domain Feature Engineering:} Derived indicators such as total household income, estimated monthly principal repayment (excluding interest), and balance after principal repayment allow experimentation with feature creation.
+    \item \textbf{End-to-End Deployment:} Packaging the selected model into a Streamlit dashboard demonstrates offline evaluation and interactive inference on user-entered sample data.
+\end{itemize}
+
+\section{Objectives}
+
+The main objectives of this project are:
+
+\begin{enumerate}
+    \item To study the retail banking loan underwriting problem and formulate it as a binary classification task.
+    \item To generate and inspect a reproducible synthetic dataset of 614 loan-application-like records containing demographic, credit, and financial attributes.
+    \item To perform Exploratory Data Analysis (EDA) to uncover class balance, missing-value patterns, feature distributions, and correlations.
+    \item To engineer domain-relevant financial capacity features (\texttt{Total\_Income}, \texttt{Monthly\_Principal\_Repayment}, \texttt{Balance\_After\_Principal}, and log-transformed variables) and construct leakage-free preprocessing pipelines.
+    \item To implement and tune \AlgorithmUsed{} using 5-fold Stratified Cross-Validation and \texttt{GridSearchCV}.
+    \item To evaluate and compare model performance using Accuracy, Precision, Recall, F1-Score, ROC-AUC, and Confusion Matrices, and deploy the best model in a Streamlit web application.
+\end{enumerate}
+
+\section{Scope of the Project}
+
+This project covers the complete machine learning lifecycle on a 614-record tabular loan dataset with 12 raw attributes (1 identifier, 11 predictive features) and 1 binary target variable (\texttt{Loan\_Status}). The scope includes statistical and visual EDA, deterministic feature engineering, fold-fitted imputation of missing values, scaling, one-hot encoding, hyperparameter tuning across three classification families (Logistic Regression, Random Forest, and XGBoost), model serialization via \texttt{joblib}, and an interactive Streamlit user interface supporting single-applicant prediction and batch CSV scoring.
+
+The project focuses strictly on binary approval classification based on static application-time attributes; it does not cover macroeconomic interest-rate forecasting, post-disbursement delinquency time-series modelling, or production banking regulatory compliance integration.
+
+\section{Organisation of the Report}
+
+This report is organised into the following chapters:
+
+\begin{itemize}
+    \item \textbf{\cref{ch:introduction}:} Introduction, problem statement, motivation, objectives, and scope.
+    \item \textbf{\cref{ch:literature}:} Literature review and background study of ML concepts and related credit-scoring studies.
+    \item \textbf{\cref{ch:dataset}:} Dataset description, feature definitions, and Exploratory Data Analysis.
+    \item \textbf{\cref{ch:preprocessing}:} Data cleaning, feature engineering, encoding, scaling, and stratified splitting.
+    \item \textbf{\cref{ch:methodology}:} Proposed workflow, Random Forest working principle, mathematical formulation, and baseline algorithms.
+    \item \textbf{\cref{ch:implementation}:} Software/hardware environment, modular implementation details, and experimental setup.
+    \item \textbf{\cref{ch:results}:} Experimental results, evaluation metrics, visualisations, and comparative analysis.
+    \item \textbf{\cref{ch:discussion}:} Discussion, limitations, ethical considerations, conclusion, and future scope.
+\end{itemize}
+
+% =====================================================================
+% CHAPTER 2
+% =====================================================================
+
+\chapter{LITERATURE REVIEW AND BACKGROUND STUDY}
+\label{ch:literature}
+
+\section{Introduction}
+
+Credit scoring and automated loan approval have been studied extensively at the intersection of computational finance and machine learning. Early statistical credit-scoring systems introduced in the mid-twentieth century relied on linear discriminant analysis and Logistic Regression because linear log-odds coefficients were straightforward for loan underwriters to interpret. However, as applicant datasets grew more complex with non-linear interactions between credit history, debt-to-income burden, and geographic property tiers, researchers began evaluating non-parametric tree ensembles such as Random Forest and Gradient Boosted Decision Trees. Reviewing these foundational methods establishes the rationale for benchmarking a linear baseline against ensemble classifiers in this laboratory project.
+
+\section{Basic Concepts}
+
+The core machine learning concepts underpinning this study are summarised below:
+
+\begin{itemize}
+    \item \textbf{Supervised Binary Classification:} A supervised learning paradigm in which a model learns a mapping $f: \mathcal{X} \rightarrow \{0, 1\}$ from labelled historical examples $\{(\mathbf{x}_i, y_i)\}_{i=1}^{N}$, where $y_i \in \{0, 1\}$ denotes rejected (\texttt{N}) or approved (\texttt{Y}) loan status.
+    \item \textbf{Features and Target Variable:} Input features $\mathbf{x}_i$ represent measurable applicant characteristics (e.g., credit history, income, loan amount), while the target variable $y_i$ is the discrete outcome the classifier predicts.
+    \item \textbf{Stratified Train-Test Split \& Cross-Validation:} Splitting data into disjoint training and test sets preserves class proportions via stratification and ensures unbiased generalisation estimates. Stratified $k$-fold cross-validation further partitions the training set into $k$ folds for reliable hyperparameter tuning.
+    \item \textbf{Ensemble Learning (Bagging vs. Boosting):} Bagging (Bootstrap Aggregating), exemplified by Random Forest, trains multiple independent decision trees on bootstrap samples with random feature subsets to reduce variance. Boosting, exemplified by XGBoost, builds trees sequentially where each tree corrects residual errors of prior trees.
+\end{itemize}
+
+\section{Review of Existing Work}
+
+Key studies and technical resources that informed the design of this project are summarised in \cref{tab:related-studies}.
+
+\begin{table}[H]
+\centering
+\caption{Summary of related studies and technical foundations}
+\label{tab:related-studies}
+\rowcolors{2}{white}{lightgray!65}
+\begin{tabularx}{\textwidth}{c L L L}
+\toprule
+\rowcolor{tableheader}
+\textbf{Sl. No.} &
+\textbf{Author / Source} &
+\textbf{Method / Idea} &
+\textbf{Key Observation}\\
+\midrule
+1 & Breiman (2001) & Random Forest ensemble of bagged decision trees with random feature selection & Reduces overfitting of single decision trees and handles mixed tabular features robustly.\\
+2 & Lessmann et al. (2015) & Comprehensive benchmark of 41 classification algorithms for retail credit scoring & Tree-based ensembles consistently outperform single linear classifiers in predictive discrimination.\\
+3 & Chen \& Guestrin (2016) & XGBoost regularised gradient boosting framework & Fast, sparsity-aware tree boosting effective on structured tabular datasets with missing entries.\\
+4 & Sheikh et al. (2020) & Machine learning classifiers applied to retail bank loan prediction datasets & Credit history and engineered income-to-loan ratios strongly influence approval accuracy.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Research Gap or Project Opportunity}
+
+Many introductory implementations of loan approval prediction apply preprocessing transformations (such as imputation and scaling) across the entire dataset prior to train-test splitting, inadvertently introducing data leakage, or rely solely on raw income columns without accounting for monthly repayment obligations. In this project, we address both opportunities by: (1) engineering explicit repayment capacity indicators (\texttt{Total\_Income}, \texttt{Monthly\_Principal\_Repayment}, and \texttt{Balance\_After\_Principal}), (2) encapsulating all imputation, scaling, and encoding steps inside a \texttt{scikit-learn} \texttt{Pipeline} fitted strictly on training folds, and (3) comparing Logistic Regression, Random Forest, and XGBoost under an identical evaluation protocol.
+
+\section{Summary}
+
+Literature on credit risk modelling confirms that while Logistic Regression provides a strong, interpretable linear baseline, tree-based ensembles such as Random Forest and XGBoost capture non-linear thresholds—especially the interaction between credit history and repayment capacity. Combining domain-specific financial feature engineering with leakage-free cross-validation offers a sound methodology for automated loan screening.
+
+% =====================================================================
+% CHAPTER 3
+% =====================================================================
+
+\chapter{DATASET DESCRIPTION AND EXPLORATORY DATA ANALYSIS}
+\label{ch:dataset}
+
+\section{Dataset Introduction}
+
+This project uses a fully synthetic dataset generated by \texttt{generate\_synthetic\_data()} in \texttt{project.py}. It contains 614 generated records and 13 columns: one synthetic identifier, 11 applicant/loan input attributes, and the binary target \texttt{Loan\_Status}. The generator uses a fixed random seed (42), specified sampling distributions, a programmed logistic probability rule for target labels, and deliberately introduced missing values. The probability is computed from synthetic credit history, property area, education, combined income, and requested loan amount; a random draw then assigns the simulated class. No real customer records or externally collected bank dataset were used. The generated labels are simulated outcomes for demonstrating a machine-learning workflow, not observed lending decisions. An overview is presented in \cref{tab:dataset-info}.
+
+\begin{table}[H]
+\centering
+\caption{Dataset information}
+\label{tab:dataset-info}
+\rowcolors{2}{white}{lightgray!65}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{headerblue}}p{5.2cm} L}
+\toprule
+\rowcolor{tableheader}
+\textbf{Attribute} & \textbf{Details}\\
+\midrule
+Dataset Name & \DatasetName\\
+Dataset Source / URL & Generated locally by \texttt{project.py}; no external dataset URL\\
+Number of Records & 614 loan applications\\
+Number of Features & 12 input columns (11 predictive features + \texttt{Loan\_ID})\\
+Target Variable & \texttt{Loan\_Status} (\texttt{Y} = Approved [1], \texttt{N} = Rejected [0])\\
+File Format & Comma-Separated Values (\texttt{.csv}) / Pandas DataFrame\\
+Licence / Usage Conditions & Synthetic educational data; no real applicant records\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Description of Features}
+
+Each raw attribute and the target variable are detailed in \cref{tab:feature-desc}.
+
+\begin{xltabular}{\textwidth}{c >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{2.8cm} L}
+\caption{Description of dataset features}
+\label{tab:feature-desc}\\
+\toprule
+\rowcolor{tableheader}
+\textbf{Sl. No.} &
+\textbf{Feature Name} &
+\textbf{Data Type} &
+\textbf{Description}\\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{c}{\small\textit{Table \thetable{} (continued from previous page)}}\\
+\toprule
+\rowcolor{tableheader}
+\textbf{Sl. No.} &
+\textbf{Feature Name} &
+\textbf{Data Type} &
+\textbf{Description}\\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r}{\small\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+1 & \texttt{Loan\_ID} & Text (ID) & Synthetic application identifier (e.g., \texttt{SYN1000}); dropped prior to training.\\
+2 & \texttt{Gender} & Categorical & Applicant gender (\texttt{Male} or \texttt{Female}).\\
+3 & \texttt{Married} & Categorical & Marital status of the applicant (\texttt{Yes} or \texttt{No}).\\
+4 & \texttt{Dependents} & Categorical & Number of financial dependents (\texttt{0}, \texttt{1}, \texttt{2}, or \texttt{3+}).\\
+5 & \texttt{Education} & Categorical & Educational qualification (\texttt{Graduate} or \texttt{Not Graduate}).\\
+6 & \texttt{Self\_Employed} & Categorical & Whether the applicant is self-employed (\texttt{Yes} or \texttt{No}).\\
+7 & \texttt{ApplicantIncome} & Numeric & Monthly income of the primary applicant (in currency units).\\
+8 & \texttt{CoapplicantIncome} & Numeric & Monthly income of the co-applicant (0 if no co-applicant).\\
+9 & \texttt{LoanAmount} & Numeric & Requested loan principal amount (in thousands).\\
+10 & \texttt{Loan\_Amount\_Term} & Numeric & Repayment duration of the loan in months (e.g., 360, 180).\\
+11 & \texttt{Credit\_History} & Numeric (Binary) & Synthetic binary credit-history indicator used by the target-generation rule (\texttt{1.0} or \texttt{0.0}); not a verified bureau record.\\
+12 & \texttt{Property\_Area} & Categorical & Location category of the collateral property (\texttt{Urban}, \texttt{Semiurban}, \texttt{Rural}).\\
+13 & \texttt{Loan\_Status} (Target) & Categorical (Binary) & Simulated target generated by a programmed probability rule (\texttt{Y} = simulated approval, \texttt{N} = simulated rejection).\\
+\end{xltabular}
+
+\section{Exploratory Data Analysis}
+
+\subsection{Sample Dataset Preview}
+
+A representative preview of raw records from the dataset is presented in \cref{tab:sample-records}.
+
+\begin{table}[H]
+\centering
+\caption{Sample records from the dataset}
+\label{tab:sample-records}
+\rowcolors{2}{white}{lightgray!65}
+\begin{tabularx}{\textwidth}{c c c c c c c}
+\toprule
+\rowcolor{tableheader}
+\textbf{Loan\_ID} & \textbf{Gender} & \textbf{Education} & \textbf{App. Income} & \textbf{Loan Amt.} & \textbf{Credit Hist.} & \textbf{Status}\\
+\midrule
+LP001000 & Male & Not Graduate & 4672.0 & 83.0 & 1.0 & Y\\
+LP001001 & Male & Graduate & 12001.0 & 226.0 & 1.0 & Y\\
+LP001002 & NaN & Not Graduate & 1494.0 & NaN & NaN & N\\
+LP001003 & Male & Graduate & 1866.0 & 63.0 & 1.0 & Y\\
+LP001004 & Male & Graduate & 3121.0 & 78.0 & 1.0 & Y\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Missing Values and Duplicate Records}
+
+Quality inspection revealed 25 missing values in each of 7 columns (\texttt{Gender}, \texttt{Married}, \texttt{Dependents}, \texttt{Self\_Employed}, \texttt{LoanAmount}, \texttt{Loan\_Amount\_Term}, and \texttt{Credit\_History}), totalling 175 missing cells across 25 incomplete records, and zero duplicate rows. Because missing values are imputed inside the preprocessing pipeline rather than discarded, all 614 records are retained (\cref{tab:data-quality}).
+
+\begin{table}[H]
+\centering
+\caption{Dataset quality summary}
+\label{tab:data-quality}
+\rowcolors{2}{white}{lightgray!65}
+\begin{tabularx}{\textwidth}{L c}
+\toprule
+\rowcolor{tableheader}
+\textbf{Parameter} & \textbf{Observed Count}\\
+\midrule
+Total records & 614\\
+Total missing cells (across 7 columns) & 175 (25 rows with missing entries)\\
+Duplicate records & 0\\
+Records retained after cleaning/imputation & 614\\
+Approved (\texttt{Y}) / Rejected (\texttt{N}) split & 478 (77.85\%) / 136 (22.15\%)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Visual Exploration}
+
+Multi-panel exploratory visualisations generated by \texttt{run\_eda()} are shown in \cref{fig:eda-plot} and \cref{fig:corr-heatmap}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{01_eda_summary.png}
+\caption{Exploratory analysis of target distribution, credit history approval rate, applicant income, and loan amount}
+\label{fig:eda-plot}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{02_correlation_heatmap.png}
+\caption{Pearson correlation heatmap of numerical features and target variable}
+\label{fig:corr-heatmap}
+\end{figure}
+
+\subsection{Observations from EDA}
+
+Key findings derived from \cref{fig:eda-plot} and \cref{fig:corr-heatmap} include:
+
+\begin{enumerate}
+    \item \textbf{Moderate Class Imbalance:} Out of 614 applications, 478 (77.85\%) are approved (\texttt{Y}) and 136 (22.15\%) are rejected (\texttt{N}), necessitating stratified splitting and F1-score / ROC-AUC evaluation rather than accuracy alone.
+    \item \textbf{Dominant Influence of Credit History:} Applicants with a positive credit history (\texttt{Credit\_History = 1.0}) exhibit a substantially higher approval rate than those with poor credit history (\texttt{0.0}), reflected in the strongest positive correlation with the target variable.
+    \item \textbf{Right-Skewed Income Distribution:} \texttt{ApplicantIncome} (mean: 4,726.29; median: 4,035.50; max: 27,101.00) and \texttt{LoanAmount} (mean: 148.72; median: 130.00; max: 607.00) exhibit strong positive skewness, justifying logarithmic transformation during feature engineering.
+\end{enumerate}
+
+% =====================================================================
+% CHAPTER 4
+% =====================================================================
+
+\chapter{DATA PREPROCESSING AND PREPARATION}
+\label{ch:preprocessing}
+
+\section{Introduction}
+
+Raw banking records cannot be fed directly into machine learning algorithms due to non-predictive identifiers, missing entries, categorical text strings, and skewed monetary scales. In this project, preprocessing is structured in two stages: (1) deterministic feature engineering inside \texttt{engineer\_features()} so that identical domain features are computed during training, Streamlit live inference, and batch CSV scoring, and (2) a \texttt{scikit-learn} \texttt{ColumnTransformer} pipeline fitted exclusively on the training partition to eliminate data leakage.
+
+\section{Data Cleaning and Feature Engineering}
+
+The following cleaning and feature creation steps were executed:
+
+\begin{itemize}
+    \item \textbf{Identifier Removal \& String Standardisation:} \texttt{Loan\_ID} was dropped because it carries no predictive signal. In \texttt{Dependents}, the string value \texttt{"3+"} was standardised to \texttt{"3"}.
+    \item \textbf{Missing Value Imputation:} Missing numerical values (\texttt{LoanAmount}, \texttt{Loan\_Amount\_Term}, \texttt{Credit\_History}) were imputed using \texttt{SimpleImputer(strategy="median")}, which is robust against income/loan outliers. Missing categorical values (\texttt{Gender}, \texttt{Married}, \texttt{Dependents}, \texttt{Self\_Employed}) were imputed using \texttt{SimpleImputer(strategy="most\_frequent")}.
+    \item \textbf{Domain Feature Engineering:} Five financial capacity features were derived before dropping the raw collinear income/loan columns:
+    \begin{align*}
+        \text{Total\_Income} &= \text{ApplicantIncome} + \text{CoapplicantIncome} \\
+        \text{Monthly Principal Repayment} &= \frac{\text{LoanAmount} \times 1000}{\text{Loan\_Amount\_Term}} \\
+        \text{Balance\_After\_Principal} &= \text{Total\_Income} - \text{Monthly Principal Repayment} \\
+        \text{Log\_Total\_Income} &= \ln(1 + \max(\text{Total\_Income}, 0)) \\
+        \text{Log\_LoanAmount} &= \ln(1 + \max(\text{LoanAmount}, 0))
+    \end{align*}
+\end{itemize}
+
+\section{Feature Encoding}
+
+Categorical features (\texttt{Gender}, \texttt{Married}, \texttt{Dependents}, \texttt{Education}, \texttt{Self\_Employed}, \texttt{Property\_Area}) were transformed into binary indicator columns using \texttt{OneHotEncoder(handle\_unknown="ignore")}. Setting \texttt{handle\_unknown="ignore"} ensures that unseen categories encountered during live or batch inference do not raise runtime errors.
+
+\section{Feature Scaling}
+
+Numerical features (\texttt{Loan\_Amount\_Term}, \texttt{Credit\_History}, \texttt{Total\_Income}, \texttt{Monthly\_Principal\_Repayment}, \texttt{Balance\_After\_Principal}, \texttt{Log\_Total\_Income}, and \texttt{Log\_LoanAmount}) span vastly different orders of magnitude (from binary $\{0,1\}$ up to tens of thousands in income). \texttt{StandardScaler()} was applied to centre each numerical feature to zero mean ($\mu = 0$) and unit variance ($\sigma = 1$), ensuring balanced regularisation for Logistic Regression while preserving compatibility across all pipeline estimators.
+
+\section{Training and Testing Data Split}
+
+The synthetic 614-record dataset was partitioned using an 80:20 stratified split via \texttt{train\_test\_split(..., test\_size=0.20, random\_state=42, stratify=y)}. Stratification guarantees that both the training set (491 records) and the hold-out test set (123 records) retain the exact 77.85\% approved to 22.15\% rejected class ratio (\cref{tab:data-split}). Within the 491 training records, 5-fold Stratified Cross-Validation was used for hyperparameter selection.
+
+\begin{table}[H]
+\centering
+\caption{Dataset division}
+\label{tab:data-split}
+\begin{tabularx}{\textwidth}{L c c}
+\toprule
+\rowcolor{tableheader}
+\textbf{Data Category} & \textbf{Number of Records} & \textbf{Percentage}\\
+\midrule
+Training Data (with 5-Fold Stratified CV) & 491 & 80.0\%\\
+Validation Data & Handled via 5-Fold CV & ---\\
+Testing Data (Hold-out Evaluation Set) & 123 & 20.0\%\\
+\midrule
+\rowcolor{lightgray}
+\textbf{Total} & \textbf{614} & \textbf{100\%}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Preprocessing Summary}
+
+All preprocessing operations consolidated prior to model training are summarised in \cref{tab:preprocessing-summary}.
+
+\begin{table}[H]
+\centering
+\caption{Summary of preprocessing operations}
+\label{tab:preprocessing-summary}
+\rowcolors{2}{white}{lightgray!65}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{headerblue}\raggedright\arraybackslash}p{4.2cm} L L}
+\toprule
+\rowcolor{tableheader}
+\textbf{Operation} & \textbf{Method Used} & \textbf{Purpose}\\
+\midrule
+Feature engineering & \texttt{Total\_Income}, \texttt{Monthly\_Principal\_Repayment}, \texttt{Balance\_After\_Principal}, \texttt{log1p} transforms & Capture net repayment affordability and compress right skewness.\\
+Missing value treatment & \texttt{SimpleImputer} (median for numeric, mode for categorical) & Retain all 614 records without introducing data leakage.\\
+Encoding & \texttt{OneHotEncoder(handle\_unknown="ignore")} & Convert nominal/ordinal categories into numeric indicator vectors.\\
+Scaling & \texttt{StandardScaler()} on numerical columns & Standardise feature scales ($\mu=0, \sigma=1$) for gradient/linear solvers.\\
+Data splitting & 80:20 stratified split (\texttt{random\_state=42}) & Preserve exact class proportions across train and test sets.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+% CHAPTER 5
+% =====================================================================
+
+\chapter{METHODOLOGY AND MACHINE LEARNING ALGORITHM}
+\label{ch:methodology}
+
+\section{Proposed Methodology}
+
+The end-to-end workflow begins with problem formulation and dataset ingestion, followed by statistical and visual Exploratory Data Analysis. Next, domain-specific financial ratios are engineered and passed into a unified \texttt{scikit-learn} \texttt{ColumnTransformer} + classifier \texttt{Pipeline}. Three candidate models—Logistic Regression, Random Forest, and XGBoost—are tuned using 5-fold Stratified Cross-Validation optimising mean ROC-AUC, evaluated on the unseen 20\% test set, and the top-performing model is serialized via \texttt{joblib} for deployment in a Streamlit web interface (\cref{fig:workflow}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.55cm,
+    process/.style={
+        rectangle,rounded corners=3pt,draw=headerblue,line width=0.8pt,
+        fill=lightblue,minimum width=8.2cm,minimum height=0.8cm,
+        align=center,font=\small\bfseries,text=headerblue,
+        drop shadow={shadow xshift=1pt,shadow yshift=-1pt,opacity=0.18}
+    },
+    badge/.style={
+        circle,fill=headerblue,text=white,font=\scriptsize\bfseries,
+        minimum size=0.52cm,inner sep=0pt
+    },
+    arrow/.style={-{Stealth[length=2.4mm]},thick,color=royalblue},
+    feedback/.style={-{Stealth[length=2.2mm]},thick,dashed,color=golden!90!black}
+]
+
+\node[process] (a) {Problem Definition \& Requirements};
+\node[process,below=of a] (b) {Dataset Ingestion (614 Records)};
+\node[process,below=of b] (c) {Exploratory Data Analysis \& Correlation Study};
+\node[process,below=of c] (d) {Feature Engineering \& ColumnTransformer Pipeline};
+\node[process,below=of d] (e) {Stratified 5-Fold GridSearchCV Model Training};
+\node[process,below=of e] (f) {Hold-Out Evaluation \& Best Model Selection};
+\node[process,below=of f] (g) {Model Serialization \& Streamlit Deployment};
+
+\foreach \n/\i in {a/1,b/2,c/3,d/4,e/5,f/6,g/7} {
+    \node[badge] at ([xshift=0.45cm]\n.west) {\i};
+}
+
+\draw[arrow] (a)--(b);
+\draw[arrow] (b)--(c);
+\draw[arrow] (c)--(d);
+\draw[arrow] (d)--(e);
+\draw[arrow] (e)--(f);
+\draw[arrow] (f)--(g);
+
+\draw[feedback] (f.east) -- ++(1.1,0) |- node[pos=0.25,right,font=\scriptsize\itshape,text=mediumgray,align=left] {Iterative\\Tuning} (d.east);
+
+\end{tikzpicture}
+\caption{End-to-end machine learning workflow for loan approval classification}
+\label{fig:workflow}
+\end{figure}
+
+\section{Selected Algorithm}
+
+\subsection{Algorithm Name}
+
+\textbf{Selected Algorithm:} \AlgorithmUsed
+
+\subsection{Working Principle}
+
+Random Forest is an ensemble learning algorithm that constructs a collection of $B$ decorrelated Classification and Regression Trees (CART) during training and outputs the majority class vote (or averaged class probability) at inference time. Each individual decision tree is trained on a bootstrap sample drawn with replacement from the training data. Furthermore, at each split node, the tree searches over only a random subset of $m \approx \sqrt{p}$ candidate features rather than all $p$ features. This dual randomness decorrelates individual trees, dramatically lowering ensemble variance and preventing overfitting on noisy financial attributes while automatically capturing non-linear interactions between \texttt{Credit\_History}, \texttt{Balance\_After\_Principal}, and \texttt{Monthly\_Principal\_Repayment}.
+
+\subsection{Mathematical Formulation}
+
+At each internal split node $t$ of a decision tree, node impurity is measured using the Gini Index $G(t)$, and the ensemble predicts the probability of loan approval ($y = 1$) by averaging leaf class probabilities across all $B$ trees:
+
+\begin{equation}
+\label{eq:model-formulation}
+G(t) = 1 - \sum_{k \in \{0,1\}} p_{t,k}^2, \qquad \hat{P}(y = 1 \mid \mathbf{x}) = \frac{1}{B} \sum_{b=1}^{B} T_b(\mathbf{x})
+\end{equation}
+
+Where:
+
+\begin{itemize}
+    \item $G(t)$ = Gini impurity at node $t$ ($G(t) = 0$ indicates a pure node).
+    \item $p_{t,k}$ = Proportion of training samples belonging to class $k \in \{0, 1\}$ at node $t$.
+    \item $B$ = Total number of decision trees in the forest (\texttt{n\_estimators = 100}).
+    \item $T_b(\mathbf{x})$ = Predicted approval probability produced by the $b$-th decision tree for input feature vector $\mathbf{x}$.
+\end{itemize}
+
+\section{Algorithm Steps}
+
+\begin{enumerate}
+    \item Start the program and import required scientific computing and ML libraries.
+    \item Load the 614-record loan application dataset and verify target class validity (\texttt{Y}, \texttt{N}).
+    \item Generate EDA distribution plots and Pearson correlation heatmaps.
+    \item Engineer financial capacity features (\texttt{Total\_Income}, \texttt{Monthly\_Principal\_Repayment}, \texttt{Balance\_After\_Principal}, and log transforms) and encode target labels (\texttt{Y} $\rightarrow 1$, \texttt{N} $\rightarrow 0$).
+    \item Partition the dataset into an 80\% training set (491 rows) and 20\% test set (123 rows) via stratified sampling.
+    \item Build a \texttt{ColumnTransformer} pipeline combining median imputation + \texttt{StandardScaler} for numeric columns and mode imputation + \texttt{OneHotEncoder} for categorical columns.
+    \item Perform 5-fold Stratified \texttt{GridSearchCV} across Logistic Regression, Random Forest, and XGBoost optimising ROC-AUC.
+    \item Evaluate all tuned pipelines on the unseen test set using Accuracy, Precision, Recall, F1-Score, and ROC-AUC.
+    \item Select the highest mean cross-validation ROC-AUC model (Logistic Regression), save it to \texttt{saved\_models/best\_loan\_model.joblib}, and export diagnostic plots.
+    \item Load the saved pipeline into the Streamlit web application for live and batch CSV predictions.
+\end{enumerate}
+
+\section{Reason for Selecting the Algorithm}
+
+Logistic Regression was selected as the final model because it achieved the highest mean 5-fold cross-validation ROC-AUC (0.7584) on the training partition. Random Forest and XGBoost were retained as non-linear comparison models. Random Forest uses 100 trees with maximum depth selected from 4 and 6; its higher hold-out test scores in this run do not override the pre-defined cross-validation selection rule.
+
+\section{Alternative Methods (If Applicable)}
+
+Two complementary models were trained and evaluated under the exact same pipeline and 5-fold cross-validation scheme:
+
+\begin{itemize}
+    \item \textbf{Logistic Regression:} A regularised linear classifier ($\ell_2$ penalty, hyperparameter $C \in \{0.1, 1.0, 10.0\}$) serving as an interpretable parametric baseline.
+    \item \textbf{XGBoost Classifier:} A regularised gradient-boosted tree ensemble (\texttt{n\_estimators=100}, \texttt{max\_depth} $\in \{3, 5\}$, \texttt{learning\_rate} $\in \{0.05, 0.1\}$) representing sequential boosting.
+\end{itemize}
+
+% =====================================================================
+% CHAPTER 6
+% =====================================================================
+
+\chapter{IMPLEMENTATION AND EXPERIMENTAL SETUP}
+\label{ch:implementation}
+
+\section{Software and Hardware Requirements}
+
+\subsection{Software Requirements}
+
+The software stack used for model development, evaluation, and deployment is listed in \cref{tab:software-env}.
+
+\begin{table}[H]
+\centering
+\caption{Software environment}
+\label{tab:software-env}
+\rowcolors{2}{white}{lightgray!65}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{headerblue}\raggedright\arraybackslash}p{5.0cm} L}
+\toprule
+\rowcolor{tableheader}
+\textbf{Software / Tool} & \textbf{Version / Details}\\
+\midrule
+Programming Language & Python 3.11+\\
+Development Environment & Visual Studio Code / Google Colab\\
+Machine Learning Library & \texttt{scikit-learn} ($\ge 1.3.0$), \texttt{xgboost} ($\ge 2.0.0$), \texttt{joblib} ($\ge 1.3.0$)\\
+Data Processing Library & \texttt{pandas} ($\ge 2.0.0$), \texttt{numpy} ($\ge 1.24.0$)\\
+Visualisation Library & \texttt{matplotlib} ($\ge 3.7.0$), \texttt{seaborn} ($\ge 0.12.0$)\\
+Web Deployment Framework & \texttt{streamlit} ($\ge 1.32.0$)\\
+Operating System & Windows 11 / Linux (Google Colab Runtime)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Hardware Requirements}
+
+The hardware specifications of the execution machine are listed in \cref{tab:hardware-env}.
+
+\begin{table}[H]
+\centering
+\caption{Hardware environment}
+\label{tab:hardware-env}
+\rowcolors{2}{white}{lightgray!65}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{headerblue}}p{5.0cm} L}
+\toprule
+\rowcolor{tableheader}
+\textbf{Component} & \textbf{Specification}\\
+\midrule
+Processor & Intel Core i5 / Cloud x86\_64 CPU\\
+RAM & 8 GB DDR4 (12.7 GB on Google Colab)\\
+Storage & 512 GB NVMe SSD\\
+GPU & Not required (CPU-accelerated \texttt{n\_jobs=-1})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Implementation Details}
+
+\subsection{Importing Libraries}
+
+The training module (\texttt{project.py}) imports \texttt{pandas} and \texttt{numpy} for tabular data manipulation, \texttt{matplotlib} and \texttt{seaborn} for saving high-resolution (200 DPI) report figures, \texttt{joblib} for model persistence, and \texttt{scikit-learn} / \texttt{xgboost} modules for pipelines, cross-validation, and metrics.
+
+\subsection{Loading the Dataset and Feature Engineering}
+
+The \texttt{load\_data()} function generates the 614-row synthetic dataset deterministically using seed 42. The \texttt{engineer\_features()} function sanitises \texttt{Dependents} and derives total income, monthly principal repayment (excluding interest), balance after the principal-only estimate, and log-transformed variables. These transformations use no dataset-wide learned statistics; missing-value medians and modes are learned by the preprocessing pipeline inside each cross-validation training fold.
+
+\subsection{Model Training}
+
+Inside \texttt{train\_models()}, numerical and categorical columns are routed through separate preprocessing branches inside a \texttt{ColumnTransformer}. Each candidate classifier is wrapped in a \texttt{Pipeline([("prep", preprocessor), ("clf", classifier)])} and tuned via \texttt{GridSearchCV} with 5-fold \texttt{StratifiedKFold} optimising ROC-AUC. The model achieving the highest mean cross-validation ROC-AUC is saved automatically to \texttt{saved\_models/best\_loan\_model.joblib}.
+
+\subsection{Prediction and Interactive Web Interface}
+
+The deployment module (\texttt{app.py}) loads \texttt{best\_loan\_model.joblib} into a three-tab Streamlit application: (1) \textbf{Live Predictor} for single-applicant form entry with approval probability and a principal-only monthly repayment estimate (excluding interest), (2) \textbf{Report Graphs} displaying the generated EDA and model comparison plots, and (3) \textbf{Batch CSV Evaluation} for bulk scoring uploaded application CSVs with downloadable results.
+
+\section{Selected Python Code}
+
+A representative excerpt of the feature engineering and cross-validated pipeline training workflow from \texttt{project.py} is presented in \cref{lst:sample-code}.
+
+\begin{lstlisting}[caption={Leakage-safe feature engineering and model selection excerpt},label={lst:sample-code}]
+# Deterministic feature engineering: no full-dataset median is calculated here.
+total_income = applicant_income + coapplicant_income
+monthly_principal = (loan_amount * 1000.0) / valid_term
+data["Total_Income"] = total_income
+data["Monthly_Principal_Repayment"] = monthly_principal
+
+# Imputation/scaling/encoding are fitted inside each CV training fold.
+pipeline = Pipeline([
+    ("prep", preprocessor),
+    ("clf", classifier),
+])
+search = GridSearchCV(
+    pipeline, parameter_grid,
+    cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=42),
+    scoring="roc_auc", n_jobs=-1,
+)
+search.fit(X_train, y_train)
+# Final model selection uses mean CV ROC-AUC, not test-set scores.
+\end{lstlisting}
+
+\section{Experimental Configuration}
+
+The key training parameters and hyperparameter grids are recorded in \cref{tab:exp-config}.
+
+\begin{table}[H]
+\centering
+\caption{Experimental configuration}
+\label{tab:exp-config}
+\rowcolors{2}{white}{lightgray!65}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{headerblue}}p{5.5cm} L}
+\toprule
+\rowcolor{tableheader}
+\textbf{Parameter} & \textbf{Value}\\
+\midrule
+Models Compared & Logistic Regression, Random Forest, XGBoost\\
+Training-Test Split & 80\% Training (491) / 20\% Testing (123), Stratified\\
+Random State / Seed & \texttt{42}\\
+Cross-Validation Protocol & 5-Fold \texttt{StratifiedKFold(shuffle=True, random\_state=42)}\\
+Hyperparameter Grids & RF: \texttt{n\_estimators=[100]}, \texttt{max\_depth=[4, 6]}; LR: \texttt{C=[0.1, 1.0, 10.0]}; XGB: \texttt{n\_estimators=[100]}, \texttt{max\_depth=[3, 5]}, \texttt{lr=[0.05, 0.1]}\\
+Optimisation Scoring Metric & ROC-AUC (5-fold CV tuning and model selection)\\
+Execution Environment & Python 3.11+ (VS Code / Google Colab)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+% CHAPTER 7
+% =====================================================================
+
+\chapter{RESULTS AND PERFORMANCE EVALUATION}
+\label{ch:results}
+
+\section{Introduction}
+
+After executing \texttt{project.py} on the 614 generated synthetic records, all three tuned classification pipelines were evaluated on the 123-sample hold-out test set (96 simulated Approved and 27 simulated Rejected records). This chapter presents the mathematical evaluation criteria, exact quantitative metrics recorded in \texttt{model\_comparison.csv}, visual comparison charts, and error analysis.
+
+\section{Experimental Results}
+
+Model selection was performed using mean 5-fold cross-validation ROC-AUC on the training partition. Logistic Regression ranked first (0.7584), followed by XGBoost (0.7462) and Random Forest (0.7445), so Logistic Regression was selected and saved as \texttt{best\_loan\_model.joblib}. On the separate 123-record test set, Logistic Regression achieved 85.37\% accuracy, 89.80\% precision, 91.67\% recall, 90.72\% F1-score, and 0.6759 ROC-AUC. Random Forest obtained higher test accuracy (86.18\%) and F1-score (91.46\%), illustrating why the held-out test set is reported for evaluation rather than used to choose the model.
+
+\section{Evaluation Measures}
+
+The generated target labels are imbalanced (77.85\% simulated approved vs. 22.15\% simulated rejected). Five complementary classification metrics were computed to provide a more complete evaluation than accuracy alone:
+
+\begin{align}
+\text{Accuracy}  &= \frac{\mathrm{TP} + \mathrm{TN}}{\mathrm{TP} + \mathrm{TN} + \mathrm{FP} + \mathrm{FN}} \label{eq:accuracy} \\[4pt]
+\text{Precision} &= \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}} \label{eq:precision} \\[4pt]
+\text{Recall}    &= \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}} \label{eq:recall} \\[4pt]
+\text{F1-Score}  &= 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}} \label{eq:f1}
+\end{align}
+
+Where:
+
+\begin{itemize}
+    \item $\mathrm{TP}$ (True Positive) = Approved applications correctly predicted as Approved.
+    \item $\mathrm{TN}$ (True Negative) = Rejected applications correctly predicted as Rejected.
+    \item $\mathrm{FP}$ (False Positive) = Rejected applications incorrectly predicted as Approved.
+    \item $\mathrm{FN}$ (False Negative) = Approved applications incorrectly predicted as Rejected.
+    \item $\text{ROC-AUC}$ = Area Under the Receiver Operating Characteristic curve, measuring threshold-independent ranking quality across all classification thresholds $\tau \in [0, 1]$.
+\end{itemize}
+
+\section{Performance Summary}
+
+The hold-out test metrics of the cross-validation-selected Logistic Regression model are summarised in \cref{tab:perf-summary}.
+
+\begin{table}[H]
+\centering
+\caption{Performance evaluation of the selected Logistic Regression model on the test set ($n = 123$)}
+\label{tab:perf-summary}
+\rowcolors{2}{white}{lightgray!65}
+\begin{tabularx}{\textwidth}{L c}
+\toprule
+\rowcolor{tableheader}
+\textbf{Evaluation Measure} & \textbf{Obtained Value}\\
+\midrule
+Accuracy & 0.8537 (85.37\%)\\
+Precision & 0.8980 (89.80\%)\\
+Recall (Sensitivity) & 0.9167 (91.67\%)\\
+F1-Score & 0.9072 (90.72\%)\\
+ROC-AUC & 0.6759\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Confusion Matrix of the Selected Model}
+
+For the selected Logistic Regression model, the test-set confusion matrix (rows: actual class; columns: predicted class) is:
+
+\begin{table}[H]
+\centering
+\caption{Confusion matrix for Logistic Regression on the synthetic hold-out test set}
+\begin{tabular}{lrr}
+\toprule
+\rowcolor{tableheader}
+\textbf{Actual / Predicted} & \textbf{Rejected} & \textbf{Approved}\\
+\midrule
+Rejected & 17 & 10\\
+Approved & 8 & 88\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus, 17 rejected and 88 approved synthetic records were classified correctly. The matrix is consistent with the reported accuracy, precision, recall, and F1-score after rounding.
+
+\section{Visualisation of Results}
+
+The comparative performance bar chart, overlaid ROC curves, side-by-side confusion matrices, and top predictive feature importances generated by the training pipeline are presented in \cref{fig:results-plot} through \cref{fig:feature-imp}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{03_model_metrics_comparison.png}
+\caption{Comparison of Accuracy, Precision, Recall, F1-Score, and ROC-AUC across all three models}
+\label{fig:results-plot}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\textwidth]{04_roc_auc_comparison.png}
+\caption{Overlaid Receiver Operating Characteristic (ROC-AUC) curves on the test set}
+\label{fig:roc-curves}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{05_confusion_matrices.png}
+\caption{Side-by-side confusion matrices for Logistic Regression, Random Forest, and XGBoost}
+\label{fig:conf-matrices}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{06_feature_importance.png}
+\caption{Top 10 features ranked by XGBoost feature importance on the synthetic training data}
+\label{fig:feature-imp}
+\end{figure}
+
+\section{Interpretation of Results}
+
+Analysis of the quantitative metrics and visualisations yields three key insights:
+
+\begin{enumerate}
+    \item \textbf{Hold-out comparison:} Random Forest achieved the highest test accuracy (86.18\%), recall (94.79\%), and F1-score (91.46\%). Logistic Regression was nevertheless selected because it had the highest mean cross-validation ROC-AUC (0.7584), the pre-defined model-selection criterion. These outcomes are measured against simulated labels only.
+    \item \textbf{Synthetic feature importance:} The XGBoost importance plot ranks \texttt{Credit\_History} highest. This is expected because credit history is a major input in the programmed synthetic target-generation rule; it should not be interpreted as a finding about real lending decisions.
+    \item \textbf{Precision-recall trade-off:} Logistic Regression achieved higher test precision (0.8980 vs. 0.8835), while Random Forest achieved higher test recall (0.9479 vs. 0.9167) and test ROC-AUC (0.7226 vs. 0.6759). These differences illustrate the trade-off among classifiers on this one synthetic split.
+\end{enumerate}
+
+\section{Comparison with Other Models}
+
+A side-by-side comparison of all three classifiers on the same 80:20 stratified hold-out split is presented in \cref{tab:model-comparison}. The table is ordered by hold-out test ROC-AUC; model selection itself used cross-validation ROC-AUC on the training partition.
+
+\begin{table}[H]
+\centering
+\caption{Comparison of machine learning algorithms on the hold-out test set (sorted by test ROC-AUC)}
+\label{tab:model-comparison}
+\rowcolors{2}{white}{lightgray!65}
+\begin{tabularx}{\textwidth}{L c c c c c}
+\toprule
+\rowcolor{tableheader}
+\textbf{Algorithm} &
+\textbf{Accuracy} &
+\textbf{Precision} &
+\textbf{Recall} &
+\textbf{F1-Score} &
+\textbf{ROC-AUC}\\
+\midrule
+Random Forest & 0.8618 & 0.8835 & 0.9479 & 0.9146 & 0.7226\\
+XGBoost & 0.8374 & 0.8878 & 0.9062 & 0.8969 & 0.7122\\
+\textbf{Logistic Regression (Selected by CV)} & \textbf{0.8537} & \textbf{0.8980} & 0.9167 & 0.9072 & 0.6759\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+% CHAPTER 8
+% =====================================================================
+
+\chapter{DISCUSSION, LIMITATIONS AND CONCLUSION}
+\label{ch:discussion}
+
+\section{Discussion}
+
+The experiment demonstrates a reproducible educational workflow on generated synthetic records. Since the target labels are created by a programmed rule, the resulting scores measure how models reproduce that rule and must not be interpreted as evidence of reliable real-world loan approval prediction. All six objectives defined in \cref{ch:introduction} were successfully achieved: exploratory analysis uncovered skewed income distributions and missing-value patterns; financial capacity ratios enriched the feature space; 5-fold Stratified \texttt{GridSearchCV} prevented overfitting on the 614-row dataset; and the serialized Logistic Regression pipeline was deployed in a functional Streamlit dashboard. A notable engineering challenge encountered during development was ensuring identical feature transformations between offline training and live web inference, which was resolved by sharing the modular \texttt{engineer\_features()} function across \texttt{project.py} and \texttt{app.py}.
+
+\section{Limitations}
+
+Honest inspection of the dataset and experimental results highlights three primary limitations:
+
+\begin{enumerate}
+    \item \textbf{Moderate Dataset Size and Class Imbalance:} With 614 total records (only 123 test records and 27 test rejections), ROC-AUC estimates (0.6759 for the selected model) remain sensitive to individual borderline rejected applications.
+    \item \textbf{Absence of Granular Credit Bureau Attributes:} The dataset represents creditworthiness via a single binary flag (\texttt{Credit\_History} $\in \{0, 1\}$) rather than continuous CIBIL/FICO credit scores, existing debt-to-income obligations, or employment tenure.
+    \item \textbf{Default Probability Thresholding:} Standard classification uses a fixed $0.50$ probability threshold, whereas real-world banks dynamically tune approval thresholds based on prevailing interest margins and risk appetite.
+\end{enumerate}
+
+\section{Ethical and Responsible Use}
+
+Automated credit-scoring models directly affect individuals' access to housing and financial capital, raising critical ethical considerations:
+
+\begin{itemize}
+    \item \textbf{Fairness and Demographic Bias:} Historical lending records may reflect societal disparities across sensitive demographic attributes such as \texttt{Gender} or \texttt{Married} status. In responsible deployment, protected demographic attributes should undergo fairness auditing (e.g., demographic parity and equalised odds checks) or be excluded from automated decision criteria.
+    \item \textbf{Human-in-the-Loop Governance:} The Streamlit application is designed as a decision-support tool that displays model confidence probabilities and financial affordability metrics (\texttt{Total\_Income}, \texttt{Monthly\_Principal\_Repayment}, \texttt{Balance\_After\_Principal}) rather than issuing unappealable automated rejections.
+\end{itemize}
+
+\section{Conclusion}
+
+This project implemented a supervised binary-classification workflow using 614 generated synthetic loan-application-like records. Deterministic feature engineering and fold-fitted preprocessing were used to compare Logistic Regression, Random Forest, and XGBoost. Logistic Regression was selected using the highest mean 5-fold cross-validation ROC-AUC (0.7584); on the hold-out synthetic test set it achieved 85.37\% accuracy, 91.67\% recall, 90.72\% F1-score, and 0.6759 ROC-AUC. The selected pipeline was integrated into a Streamlit demonstration supporting single-record and batch predictions. Because both the records and target labels are synthetic, the system is an academic demonstration only and is not suitable for real lending decisions. Overall, the project provided hands-on mastery of end-to-end tabular ML engineering, model comparison, and practical deployment.
+
+\section{Future Scope}
+
+Future enhancements to extend this work include:
+
+\begin{itemize}
+    \item Training on larger multi-year banking loan datasets enriched with continuous credit bureau scores, employment history, and collateral valuation ratios.
+    \item Applying class-imbalance techniques such as SMOTE or cost-sensitive class weighting (\texttt{class\_weight="balanced"}) to improve minority-class rejection recall.
+    \item Integrating SHAP (SHapley Additive exPlanations) into the Streamlit dashboard to generate applicant-specific adverse-action explanations for rejected loans.
+    \item Adding an interactive probability decision-threshold slider in the web interface so loan officers can inspect precision-recall trade-offs in real time.
+\end{itemize}
+
+% =====================================================================
+% REFERENCES
+% =====================================================================
+
+\clearpage
+\phantomsection
+\chapter*{REFERENCES}
+\addcontentsline{toc}{chapter}{References}
+\markboth{References}{References}
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.2cm]
+
+\item L. Breiman, ``Random Forests,'' \textit{Machine Learning}, vol. 45, no. 1, pp. 5--32, 2001. DOI: \url{https://doi.org/10.1023/A:1010933404324}.
+
+\item T. Chen and C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' in \textit{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, pp. 785--794, 2016. DOI: \url{https://doi.org/10.1145/2939672.2939785}.
+
+\item S. Lessmann, B. Baesens, H.-V. Seow, and L. C. Thomas, ``Benchmarking State-of-the-Art Classification Algorithms for Credit Scoring: An Update of Research,'' \textit{European Journal of Operational Research}, vol. 247, no. 1, pp. 124--136, 2015.
+
+\item M. A. Sheikh, A. K. Goel, and T. Kumar, ``An Approach for Prediction of Loan Approval using Machine Learning Algorithm,'' in \textit{International Conference on Electronics and Sustainable Communication Systems (ICESC)}, pp. 490--494, 2020.
+
+\item F. Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' \textit{Journal of Machine Learning Research}, vol. 12, pp. 2825--2830, 2011. Available at: \url{https://scikit-learn.org/stable/user_guide.html}.
+
+\item Streamlit Inc., ``Streamlit Documentation,'' Available at: \url{https://docs.streamlit.io/} [Accessed: 15 December 2026].
+
+\end{enumerate}
+
+% =====================================================================
+% APPENDICES
+% =====================================================================
+
+\appendix
+
+% =====================================================================
+% APPENDIX A: SOURCE CODE
+% =====================================================================
+
+\chapter{IMPORTANT PYTHON SOURCE CODE}
+\label{app:source-code}
+
+The complete, executable training and evaluation source is supplied as the separate file \texttt{project.py}. The listing below is generated directly from that file during compilation.
+
+The complete corrected training and evaluation source is included below.\par
+\lstinputlisting[language=Python,caption={Complete corrected training and evaluation source (\texttt{project.py})},label={lst:full-code}]{project.py}
+
+% =====================================================================
+% APPENDIX B: ADDITIONAL RESULTS & STREAMLIT WEB APPLICATION
+% =====================================================================
+
+\chapter{ADDITIONAL EXPERIMENTAL RESULTS \& DEPLOYMENT}
+\label{app:additional-results}
+
+To make the trained Logistic Regression pipeline accessible to non-technical loan officers, an interactive web application (\texttt{app.py}) was built using Streamlit. The interface exposes three modules:
+\begin{enumerate}
+    \item \textbf{Live Predictor Tab:} Accepts applicant demographics, credit history, income, loan amount, and tenure; computes total income and an estimated monthly principal repayment excluding interest; and returns the simulated classification alongside model probabilities.
+    \item \textbf{Report Graphs Tab:} Renders all saved EDA, correlation, ROC-AUC, confusion matrix, and feature importance visualisations directly in the browser.
+    \item \textbf{Batch CSV Evaluation Tab:} Allows bulk upload of candidate loan application CSV files and generates a downloadable scored CSV with predicted approval status and confidence scores.
+\end{enumerate}
+
+\begin{lstlisting}[caption={Core live inference logic in the Streamlit web application (\texttt{app.py})},label={lst:streamlit-code}]
+import os, joblib, pandas as pd, streamlit as st
+from project import engineer_features
+
+MODEL_PATH = os.path.join("saved_models", "best_loan_model.joblib")
+model = joblib.load(MODEL_PATH)
+
+# After collecting applicant fields into input_df:
+engineered_data = engineer_features(input_df)
+prediction = model.predict(engineered_data)[0]
+probabilities = model.predict_proba(engineered_data)[0]
+\end{lstlisting}
+
+% =====================================================================
+% APPENDIX C: INDIVIDUAL PROJECT ACTIVITY RECORD
+% =====================================================================
+
+\chapter{INDIVIDUAL PROJECT ACTIVITY RECORD}
+\label{app:activity-record}
+
+\begin{xltabular}{\textwidth}{c >{\raggedright\arraybackslash}p{2.8cm} L >{\raggedright\arraybackslash}p{3.0cm}}
+\caption{Individual project activity log}
+\label{tab:activity-log}\\
+\toprule
+\rowcolor{tableheader}
+\textbf{Sl. No.} &
+\textbf{Date} &
+\textbf{Activity Performed} &
+\textbf{Remarks}\\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{c}{\small\textit{Table \thetable{} (continued from previous page)}}\\
+\toprule
+\rowcolor{tableheader}
+\textbf{Sl. No.} &
+\textbf{Date} &
+\textbf{Activity Performed} &
+\textbf{Remarks}\\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r}{\small\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+1 & 12 Oct 2026 & Problem identification and selection & Formulated retail loan approval classification scope.\\
+2 & 26 Oct 2026 & Literature and background study & Reviewed credit scoring papers (Random Forest, XGBoost).\\
+3 & 09 Nov 2026 & Synthetic dataset design & Defined the 614-record generator and simulated target-label rule.\\
+4 & 16 Nov 2026 & Data exploration and preprocessing & Generated EDA plots and principal-only repayment features.\\
+5 & 23 Nov 2026 & Algorithm implementation & Built leakage-free \texttt{ColumnTransformer} pipelines.\\
+6 & 02 Dec 2026 & Model training and testing & Executed 5-fold Stratified \texttt{GridSearchCV} across 3 models.\\
+7 & 06 Dec 2026 & Performance evaluation & Saved \texttt{best\_loan\_model.joblib} and built Streamlit UI.\\
+8 & 15 Dec 2026 & Report preparation and final review & Compiled final LaTeX report in prescribed IT-593 template.\\
+\end{xltabular}
+
+% =====================================================================
+% APPENDIX D: STUDENT SELF-ASSESSMENT
+% =====================================================================
+
+\chapter{STUDENT SELF-ASSESSMENT CHECKLIST}
+\label{app:self-assessment}
+
+\begin{enumerate}[label=$\boxtimes$]
+    \item I have entered my correct name and academic details.
+    \item I have set \texttt{\textbackslash showguidesfalse} to hide all guidance and example boxes.
+    \item I have written the problem statement clearly.
+    \item I have stated the project objectives.
+    \item I have acknowledged the dataset source.
+    \item I have described the dataset and its features.
+    \item I have explained the preprocessing steps.
+    \item I have explained the selected algorithm.
+    \item I have described the implementation.
+    \item I have included actual experimental results.
+    \item I have selected suitable evaluation measures.
+    \item I have explained the graphs and tables.
+    \item I have discussed limitations and future scope.
+    \item I have acknowledged all external references.
+    \item I have checked spelling, grammar and formatting.
+    \item I can explain my code and results during the viva.
+\end{enumerate}
+
+% =====================================================================
+% APPENDIX E: INDICATIVE ASSESSMENT SHEET
+% =====================================================================
+
+\chapter{INDICATIVE PROJECT ASSESSMENT SHEET}
+\label{app:assessment}
+
+\begin{ImportantBox}
+This is a suggested assessment structure for guidance.
+The final distribution of marks must follow the approved
+course assessment scheme.
+\end{ImportantBox}
+
+\begin{xltabular}{\textwidth}{c L >{\centering\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{2.8cm}}
+\caption{Indicative individual project evaluation}
+\label{tab:assessment-sheet}\\
+\toprule
+\rowcolor{tableheader}
+\textbf{Sl. No.} &
+\textbf{Assessment Component} &
+\textbf{Maximum Marks} &
+\textbf{Marks Obtained}\\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{c}{\small\textit{Table \thetable{} (continued from previous page)}}\\
+\toprule
+\rowcolor{tableheader}
+\textbf{Sl. No.} &
+\textbf{Assessment Component} &
+\textbf{Maximum Marks} &
+\textbf{Marks Obtained}\\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r}{\small\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+1 & Understanding of problem and objectives & 10 &\\
+2 & Literature review and background study & 10 &\\
+3 & Dataset understanding and preprocessing & 10 &\\
+4 & Algorithm implementation and code quality & 20 &\\
+5 & Experimental evaluation and results & 15 &\\
+6 & Interpretation, limitations and innovation & 10 &\\
+7 & Report quality and documentation & 10 &\\
+8 & Individual demonstration and viva & 15 &\\
+\midrule
+\rowcolor{lightgray}
+\multicolumn{2}{r}{\textbf{Total}} &
+\textbf{100} &\\
+\end{xltabular}
+
+\vspace{1cm}
+\textbf{Instructor's Remarks:}
+\vspace{1.8cm}
+\rule{\textwidth}{0.4pt}
+\vspace{0.8cm}
+\rule{\textwidth}{0.4pt}
+\vspace{1.4cm}
+
+\begin{tabularx}{\textwidth}{C C}
+\rule{5.5cm}{0.4pt} & \rule{5.5cm}{0.4pt}\\[0.15cm]
+\textbf{Student Signature} & \textbf{Instructor Signature}\\
+\StudentName & \Instructor
+\end{tabularx}
+
+\vspace{1cm}
+\textbf{Date:} \SubmissionDate
+
+% =====================================================================
+% MATCHING BACK PAGE
+% =====================================================================
+
+\clearpage
+\thispagestyle{empty}
+\DrawCoverBorder
+
+\begin{center}
+\vspace*{\fill}
+\CollegeEmblem[4.0cm]
+\vspace{0.8cm}
+
+{\Large\bfseries\textcolor{headerblue}{\MakeUppercase{\CollegeName}}}
+\vspace{0.15cm}
+{\normalsize\textcolor{mediumgray}{Autonomous Institution \quad|\quad Durgapur, West Bengal}}
+\vspace{0.25cm}
+{\large\bfseries\textcolor{royalblue}{\DepartmentName}}
+\vspace{0.8cm}
+\textcolor{golden}{\rule{0.45\textwidth}{0.9pt}}
+\vspace{0.7cm}
+
+\begin{tcolorbox}[
+    width=0.78\textwidth,colback=lightblue,colframe=headerblue,
+    arc=2.5mm,boxrule=0.9pt,top=4mm,bottom=4mm,halign=center
+]
+    {\small\bfseries\textcolor{royalblue}{\MakeUppercase{\ProjectMode}}}\\[0.15cm]
+    {\large\bfseries\textcolor{headerblue}{\CourseCode: \CourseName}}\\[0.15cm]
+    {\small\textcolor{mediumgray}{\Semester \quad|\quad Academic Year \AcademicYear}}
+\end{tcolorbox}
+
+\vspace{0.7cm}
+{\small\textcolor{mediumgray}{\textit{Submitted by \StudentName{} (Roll No.: \UniversityRoll)}}}
+\vspace*{\fill}
+
+\begin{tcolorbox}[
+    width=0.92\textwidth,colback=headerblue,colframe=headerblue,
+    arc=2mm,top=2.5mm,bottom=2.5mm,halign=center
+]
+    {\small\bfseries\textcolor{white}{END OF REPORT}}
+    \quad\textcolor{golden}{|}\quad
+    {\small\textcolor{lightgold}{\DepartmentName, BCREC}}
+\end{tcolorbox}
+\vspace*{0.2cm}
+\end{center}
+
+\end{document}

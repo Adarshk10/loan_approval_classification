@@ -1,0 +1,21 @@
+{
+  "dataset": "synthetic generated data",
+  "records": 614,
+  "random_seed": 42,
+  "test_records": 123,
+  "test_class_counts": {
+    "rejected": 27,
+    "approved": 96
+  },
+  "selection_metric": "mean 5-fold cross-validation ROC-AUC on training split",
+  "selected_model": "Logistic Regression",
+  "selected_model_test_metrics": {
+    "Model": "Logistic Regression",
+    "CV_Mean_ROC_AUC": 0.7584,
+    "Accuracy": 0.8537,
+    "Precision": 0.898,
+    "Recall": 0.9167,
+    "F1-Score": 0.9072,
+    "ROC-AUC": 0.6759
+  }
+}

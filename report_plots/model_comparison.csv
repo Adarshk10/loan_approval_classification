@@ -1,0 +1,4 @@
+Model,CV_Mean_ROC_AUC,Accuracy,Precision,Recall,F1-Score,ROC-AUC
+Logistic Regression,0.7584,0.8537,0.898,0.9167,0.9072,0.6759
+Random Forest,0.7445,0.8618,0.8835,0.9479,0.9146,0.7226
+XGBoost,0.7391,0.8293,0.8866,0.8958,0.8912,0.711
